@@ -67,32 +67,31 @@ say where it is.
 For other formats, the same dialog writes GeoJSON, GeoParquet, Shapefile, FlatGeobuf, KML and GPX,
 and on the desktop GeoPackage too; see [Supported Data Formats](user-guide/data-formats.md#writing).
 
-## Buffer, select and export nearby countries
+## Which countries are within 300 km of Paris?
 
-Use the World Atlas to make a list of countries within 300 km of a city. This walks through a
-buffer, a spatial selection and a CSV export. Press ++ctrl+k++ to find a command or tool by name
-wherever a step doesn't say where it is.
+Use the World Atlas to find countries with any land inside a 300 km buffer around Paris.
+You can start with the cities selected in the previous exercise.
 
-1. **Buffer the cities.** Open **Analyze › Buffer**, choose *Cities* as *Input Features*, enter
-   `300` for *Distance*, choose *Kilometers* for *Units*, and press **Run**. RustGIS adds the
-   buffer polygons as a new layer.
-2. **Select nearby countries.** Open **Select Layer By Location**. Set *Input Features* to
-   *Countries* and *Selecting Features* to the buffer layer, leave *Relationship* at *Intersects*
-   and *Selection Type* at *new*, then press **Run**. The selected countries draw in cyan.
-3. **Check the selection.** Click *Countries* in the Layers pane and press ++ctrl+t++. The table
-   highlights the same rows as the map; the status bar shows the selection count.
-4. **Export the list.** With *Countries* selected in the Layers pane, choose **Data › Export ›
-   Export Features…**. Turn on **Selected Features Only**, choose CSV and press **Export…**
-   (**Download** in the web app). The desktop asks where to save the file. Open it in a spreadsheet
-   to see the nearby countries as rows.
-
-The buffer uses every city because *Cities* has no selection. Most feature tools use only selected
-features when the input layer has a selection. See [Analysis](user-guide/analysis.md) and
-[Exporting](user-guide/sharing.md#exporting) for more detail.
+1. **Select Paris.** Open **Home › Select By Attributes**. Choose *Cities* under *Input Rows*,
+   choose *New Selection*, enter `name = 'Paris'` under *Where* and press **Apply**.
+   One city should be selected.
+2. **Draw the buffer.** Open **Analyze › Buffer**. Set *Input Features* to *Cities*, *Distance*
+   to `300`, *Units* to *Kilometers* and *Output Name* to `Paris_300km`. Press **Run**.
+   Buffer uses the selected city and adds a polygon around it.
+3. **Find the countries.** Use ++ctrl+k++ to open **Select Layer By Location**. Set *Input
+   Features* to *Countries*, *Selecting Features* to *Paris_300km*, *Relationship* to *Intersects*
+   and *Selection Type* to *new*. Press **Run**. Six countries should be selected, including
+   the United Kingdom because part of its south coast falls inside the buffer.
+4. **Export the six rows.** Click *Countries* in the Layers pane and choose **Data › Selection ›
+   Make Layer From Selected Features**. Click the new *Countries selection* layer, then choose
+   **Data › Export › Export Features…**. Pick CSV and press **Export…** (**Download** in the web
+   app). Open the CSV in a spreadsheet. Its `name` column should contain Belgium, France, Germany,
+   Luxembourg, Netherlands and United Kingdom. The CSV keeps the attributes and leaves out the
+   polygon shapes.
 
 ## Edit a layer and save the result
 
-A third walk-through with the World Atlas: add a point to the *Cities* layer, change a name,
+In the World Atlas, add a point to the *Cities* layer, change a name,
 delete a city, undo that, delete it again, and save the project with your edits.
 Press ++ctrl+k++ to find a command by name wherever a step doesn't say where it is.
 
