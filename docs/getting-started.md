@@ -67,6 +67,29 @@ say where it is.
 For other formats, the same dialog writes GeoJSON, GeoParquet, Shapefile, FlatGeobuf, KML and GPX,
 and on the desktop GeoPackage too; see [Supported Data Formats](user-guide/data-formats.md#writing).
 
+## Buffer, select and export nearby countries
+
+Use the World Atlas to make a list of countries within 300 km of a city. This walks through a
+buffer, a spatial selection and a CSV export. Press ++ctrl+k++ to find a command or tool by name
+wherever a step doesn't say where it is.
+
+1. **Buffer the cities.** Open **Analyze › Buffer**, choose *Cities* as *Input Features*, enter
+   `300` for *Distance*, choose *Kilometers* for *Units*, and press **Run**. RustGIS adds the
+   buffer polygons as a new layer.
+2. **Select nearby countries.** Open **Select Layer By Location**. Set *Input Features* to
+   *Countries* and *Selecting Features* to the buffer layer, leave *Relationship* at *Intersects*
+   and *Selection Type* at *new*, then press **Run**. The selected countries draw in cyan.
+3. **Check the selection.** Click *Countries* in the Layers pane and press ++ctrl+t++. The table
+   highlights the same rows as the map; the status bar shows the selection count.
+4. **Export the list.** With *Countries* selected in the Layers pane, choose **Data › Export ›
+   Export Features…**. Turn on **Selected Features Only**, choose CSV and press **Export…**
+   (**Download** in the web app). The desktop asks where to save the file. Open it in a spreadsheet
+   to see the nearby countries as rows.
+
+The buffer uses every city because *Cities* has no selection. Most feature tools use only selected
+features when the input layer has a selection. See [Analysis](user-guide/analysis.md) and
+[Exporting](user-guide/sharing.md#exporting) for more detail.
+
 ## Edit a layer and save the result
 
 A third walk-through with the World Atlas: add a point to the *Cities* layer, change a name,
